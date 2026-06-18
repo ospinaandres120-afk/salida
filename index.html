@@ -1,0 +1,150 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 520px;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .cat-img { width: 220px; height: 220px; object-fit: contain; margin-bottom: 1.5rem; }
+  .question { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.5rem; }
+  .btns { display: flex; gap: 16px; align-items: center; justify-content: center; }
+  .btn-si {
+    background: #22c55e; color: white; border: none; border-radius: 8px;
+    padding: 10px 28px; font-size: 16px; font-weight: 500; cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  .btn-si:hover { background: #16a34a; transform: scale(1.05); }
+  .btn-no {
+    background: #7c3f12; color: white; border: none; border-radius: 8px;
+    padding: 10px 20px; font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: transform 0.1s; min-width: 90px;
+  }
+  .btn-no:hover { background: #5a2d0a; }
+  .form-section {
+    display: none; flex-direction: column; align-items: center; gap: 14px;
+    width: 100%; max-width: 360px; margin-top: 1.5rem;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .form-section h2 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.25rem; }
+  .form-section label { font-size: 13px; color: var(--color-text-secondary); align-self: flex-start; margin-bottom: 2px; }
+  .form-section input, .form-section select {
+    width: 100%; padding: 8px 12px;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 8px; font-size: 14px;
+    background: var(--color-background-secondary); color: var(--color-text-primary);
+  }
+  .btn-enviar {
+    background: #25d366; color: white; border: none; border-radius: 8px;
+    padding: 11px 0; width: 100%; font-size: 16px; font-weight: 500;
+    cursor: pointer; margin-top: 6px; transition: background 0.2s, transform 0.1s;
+  }
+  .btn-enviar:hover { background: #1ebe5d; transform: scale(1.02); }
+  .success-msg { display: none; font-size: 18px; color: #22c55e; font-weight: 500; margin-top: 1rem; text-align: center; }
+  .field-group { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+</style>
+
+<div class="container" id="main">
+  <img class="cat-img" src="81ef25c57efd20a6efcafe2daa4d227e.jpg" alt="gatito con rosas" onerror="this.src='https://media.tenor.com/nYhx48l1SDEAAAAC/kitty-cat.gif'">
+  <p class="question">¿Quieres salir conmigo? 🌹</p>
+  <div class="btns">
+    <button class="btn-si" onclick="dijoSi()">Sí</button>
+    <button class="btn-no" id="btnNo" onclick="cambiarNo()">No</button>
+  </div>
+
+  <div class="form-section" id="formCita">
+    <h2>¡Sabía que dirías que sí! 💕</h2>
+    <p style="font-size:13px; color:var(--color-text-secondary);">Elige el día y hora de nuestra cita</p>
+
+    <div class="field-group">
+      <label>Día de la cita</label>
+      <input type="date" id="fecha" />
+    </div>
+    <div class="field-group">
+      <label>Hora</label>
+      <select id="hora">
+        <option value="">Selecciona una hora</option>
+        <option>☀️  (7:00 PM)</option>
+        <option>🌤️  (8:00 PM)</option>
+        <option>🌙  (9:00 PM)</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>¿Algo especial que quieras hacer?</label>
+      <input type="text" id="nota" placeholder="Cine, cena, paseo..." />
+    </div>
+    <button class="btn-enviar" onclick="enviarCita()">💬 Enviar por WhatsApp</button>
+    <div class="success-msg" id="successMsg">¡Mensaje enviado! 🎉 Nos vemos pronto 💕</div>
+  </div>
+</div>
+
+<script>
+const mensajesNo = [
+  "En serio?? 😢",
+  "Piénsalo bien...",
+  "Dale, no seas así 🥺",
+  "¿Estás segura/o?",
+  "El gatito está triste 😿",
+  "Por favor...",
+  "Última oportunidad 👀",
+  "Okk pero el gato llora 😭",
+  "¿Y si te regalo flores? 🌹",
+  "Bueno... sí entonces?",
+];
+let noCount = 0;
+
+function cambiarNo() {
+  const btn = document.getElementById('btnNo');
+  if (noCount < mensajesNo.length) {
+    btn.textContent = mensajesNo[noCount];
+    noCount++;
+    btn.style.transform = 'scale(0.97)';
+    setTimeout(() => btn.style.transform = '', 150);
+  } else {
+    dijoSi();
+  }
+}
+
+function dijoSi() {
+  document.querySelector('.btns').style.display = 'none';
+  document.querySelector('.question').textContent = '¡Yay! 🎉 ¡Sabía que dirías que sí!';
+  document.getElementById('formCita').style.display = 'flex';
+}
+
+function enviarCita() {
+  const fecha = document.getElementById('fecha').value;
+  const hora = document.getElementById('hora').value;
+  const nota = document.getElementById('nota').value;
+
+  if (!fecha || !hora) {
+    alert('Por favor selecciona la fecha y hora 💕');
+    return;
+  }
+
+  const fechaFormateada = new Date(fecha + 'T12:00:00').toLocaleDateString('es-CO', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  const mensaje = encodeURIComponent(
+    `💕 ¡Cita confirmada! 🌹\n\n` +
+    `📅 Fecha: ${fechaFormateada}\n` +
+    `⏰ Hora: ${hora}\n` +
+    `📝 Nota especial: ${nota || 'Sin notas'}\n\n` +
+    `¡Nos vemos pronto! 💕`
+  );
+
+  const waLink = `https://wa.me/573216977611?text=${mensaje}`;
+  window.open(waLink, '_blank');
+
+  document.getElementById('successMsg').style.display = 'block';
+  document.querySelector('.btn-enviar').textContent = '✅ Enviado';
+  document.querySelector('.btn-enviar').style.background = '#22c55e';
+  document.querySelector('.btn-enviar').disabled = true;
+}
+</script>
